@@ -15,7 +15,6 @@ Open more links
 Better zoom animation  
 Share function  
 
-
 ---
 This app uses Kleinanzeigen Parser © by me  
 https://github.com/stoefelz/kleinanzeigen_parser
