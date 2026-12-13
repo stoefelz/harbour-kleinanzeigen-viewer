@@ -7,3 +7,18 @@ void DBusAdaptor::openUrl(const QStringList &urls) {
         emit urlReceived(urls.first());
     }
 }
+
+ApplicationDBusAdaptor::ApplicationDBusAdaptor(DBusAdaptor *urlAdaptor)
+    : QDBusAbstractAdaptor(urlAdaptor->parent()), urlAdaptor(urlAdaptor) {}
+
+void ApplicationDBusAdaptor::Activate(const QVariantMap &) {
+    emit activationRequested();
+}
+
+void ApplicationDBusAdaptor::Open(const QStringList &urls, const QVariantMap &platformData) {
+    if(urls.isEmpty()) {
+        Activate(platformData);
+    } else {
+        urlAdaptor->openUrl(urls);
+    }
+}

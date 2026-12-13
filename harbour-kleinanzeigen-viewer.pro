@@ -1,7 +1,7 @@
 TARGET = harbour-kleinanzeigen-viewer
 
 CONFIG += sailfishapp
-QT += dbus
+QT += dbus network
 PKGCONFIG += qt5embedwidget
 
 SOURCES += \
@@ -13,8 +13,7 @@ HEADERS += \
 
 # Alle QML-Dateien und Skripte
 DISTFILES += \
-    com.stoefelz.kleinanzeigende.desktop \
-    com.stoefelz.kleinanzeigende.service \
+    harbour-kleinanzeigen-viewer.desktop \
     qml/harbour-kleinanzeigen-viewer.qml \
     qml/pages/*.qml \
     qml/pages/*.js \
@@ -41,12 +40,15 @@ TRANSLATIONS += translations/harbour-kleinanzeigen-viewer-de.ts
 
 # --- MANUELLE INSTALLS ---
 
-# 1. Desktop Datei (muss exakt so heißen wie der D-Bus Service)
-my_desktop.files = com.stoefelz.kleinanzeigende.desktop
-my_desktop.path = /usr/share/applications
+python_libs.path = /usr/share/$$TARGET/python-libs
+python_libs.files = \
+    $$PWD/python-libs/beautifulsoup/bs4 \
+    $$PWD/python-libs/soupsieve/soupsieve \
+    $$PWD/python-libs/typing_extensions/src/typing_extensions.py
 
-# 2. D-Bus Service Datei (damit der Launcher die App wecken kann)
-dbusservice.files = com.stoefelz.kleinanzeigende.service
-dbusservice.path = /usr/share/dbus-1/services
+python_parser.path = $${python_libs.path}/kleinanzeigen_parser
+python_parser.files = \
+    $$PWD/python-libs/kleinanzeigen_parser/*.py \
+    $$PWD/python-libs/kleinanzeigen_parser/LICENSE
 
-INSTALLS += my_desktop dbusservice
+INSTALLS += python_libs python_parser

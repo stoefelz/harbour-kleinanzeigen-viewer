@@ -3,12 +3,11 @@ Type=Application
 X-Nemo-Application-Type=silica-qt5
 Icon=harbour-kleinanzeigen-viewer
 Exec=harbour-kleinanzeigen-viewer %U
-DBusActivatable=true
 Name=Kleinanzeigen
 MimeType=x-url-handler/kleinanzeigen.de;x-url-handler/www.kleinanzeigen.de;
 
-X-Maemo-Service=com.stoefelz.kleinanzeigende
-X-Maemo-Object-Path=/
+X-Maemo-Service=com.stoefelz.harbour-kleinanzeigen-viewer
+X-Maemo-Object-Path=/com/stoefelz/harbour_kleinanzeigen_viewer
 X-Maemo-Method=com.stoefelz.kleinanzeigende.openUrl
 
 [X-Sailjail]
@@ -16,5 +15,6 @@ X-Maemo-Method=com.stoefelz.kleinanzeigende.openUrl
 OrganizationName=com.stoefelz
 # ApplicationName does not have to be identical to Name
 ApplicationName=harbour-kleinanzeigen-viewer
+ExecDBus=harbour-kleinanzeigen-viewer
 # Add the required permissions here
 Permissions=Internet

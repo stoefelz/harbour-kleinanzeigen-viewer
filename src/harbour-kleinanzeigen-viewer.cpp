@@ -8,8 +8,9 @@
 #include <QQmlContext>
 #include <QDBusConnection>
 #include <QDBusConnectionInterface>
-#include <QDBusInterface>
+#include <QDBusMessage>
 #include "dbusadaptor.h"
+#include <QNetworkConfigurationManager>
 
 int main(int argc, char *argv[])
 {
@@ -28,39 +29,56 @@ int main(int argc, char *argv[])
     QScopedPointer<QQuickView> view(SailfishApp::createView());
 
     // get url from argument
-    QString startupUrl;
-    if(argc > 1) {
-        startupUrl = QString::fromUtf8(argv[1]);
-    }
+    const QStringList urls = app->arguments().mid(1);
+    const QString startupUrl = urls.isEmpty() ? QString() : urls.first();
 
-    //register dbus service
-    QString serviceName = "com.stoefelz.kleinanzeigende";
+    // register dbus service from OrganizationName and ApplicationName
+    const QString serviceName = "com.stoefelz.harbour-kleinanzeigen-viewer";
+    const QString objectPath = "/com/stoefelz/harbour_kleinanzeigen_viewer";
     QDBusConnection bus = QDBusConnection::sessionBus();
 
-    //if already instance is running -> service is available
-    if (bus.interface()->isServiceRegistered(serviceName)) {
-        if (argc > 1) {
-            QDBusInterface iface(serviceName, "/", serviceName, bus);
-            iface.call(QDBus::NoBlock, "openUrl", QString::fromUtf8(argv[1]));
-        }
-        //close next instance of app
-        return 0;
-    }
-
-    bus.registerService(serviceName);
-
-    //register adaptor
     DBusAdaptor *adaptor = new DBusAdaptor(view.data());
-    bus.registerObject("/", view.data());
+    ApplicationDBusAdaptor *applicationAdaptor = new ApplicationDBusAdaptor(adaptor);
+    if(!bus.registerObject(objectPath, view.data(), QDBusConnection::ExportAdaptors)) {
+        qWarning("Could not register the D-Bus object: %s", qPrintable(bus.lastError().message()));
+    } else if(!bus.registerService(serviceName)) {
+        // if another instance is already running, open the url there
+        const QString serviceError = bus.lastError().message();
+        if(bus.interface() && bus.interface()->isServiceRegistered(serviceName).value()) {
+            QDBusMessage message = QDBusMessage::createMethodCall(
+                serviceName, objectPath, "org.freedesktop.Application", urls.isEmpty() ? "Activate" : "Open");
+            if(!urls.isEmpty()) {
+                message << urls;
+            }
+            message << QVariantMap();
+            const QDBusMessage reply = bus.call(message, QDBus::Block, 3000);
+            if(reply.type() == QDBusMessage::ReplyMessage) {
+                return 0;
+            }
+            qWarning("Could not activate the running instance: %s", qPrintable(reply.errorMessage()));
+        } else {
+            qWarning("Could not register the D-Bus service: %s", qPrintable(serviceError));
+        }
+    }
 
     view->rootContext()->setContextProperty("startupUrl", startupUrl);
 
-    //signal
-    QObject::connect(adaptor, &DBusAdaptor::urlReceived, view.data(), [view = view.data()](const QString &url) {
-        QMetaObject::invokeMethod(view->rootObject(), "handleNewUrl", Q_ARG(QVariant, url));
+    auto activateWindow = [view = view.data()]() {
+        view->show();
         view->raise();
         view->requestActivate();
+    };
+    QObject::connect(applicationAdaptor, &ApplicationDBusAdaptor::activationRequested, view.data(), activateWindow);
+    QObject::connect(adaptor, &DBusAdaptor::urlReceived, view.data(), [view = view.data(), activateWindow](const QString &url) {
+        activateWindow();
+        QMetaObject::invokeMethod(view->rootObject(), "handleNewUrl", Q_ARG(QVariant, url));
     });
+
+    QNetworkConfigurationManager networkConfiguration;
+    view->rootContext()->setContextProperty(
+        "networkConfiguration", &networkConfiguration);
+    view->rootContext()->setContextProperty(
+        "initialNetworkOnline", networkConfiguration.isOnline());
 
     view->setSource(SailfishApp::pathToMainQml());
     view->show();

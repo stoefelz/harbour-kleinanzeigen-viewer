@@ -1,6 +1,5 @@
 import QtQuick 2.6
 import Sailfish.Silica 1.0
-import Nemo.Connectivity 1.0
 import Nemo.Notifications 1.0
 import QtFeedback 5.0
 import "pages"
@@ -12,7 +11,7 @@ ApplicationWindow {
     readonly property string websiteUrl: "https://www.kleinanzeigen.de"
     property string startupUrlValue: typeof startupUrl !== 'undefined' ? startupUrl : ""
     property SearchField searchFieldProperty: null;
-    property bool offline: false
+    property bool offline: !initialNetworkOnline
 
     //to have access to all filter properties all time
     FilterProperties {
@@ -40,20 +39,17 @@ ApplicationWindow {
     allowedOrientations: Orientation.All
 
     //to check online status
-    ConnectionHelper {
-        id: connectionHelper
-        onOnlineChanged: {
-            if(online) {
-                offline = false
-            }
-       }
+    Connections {
+        target: networkConfiguration
 
-        onNetworkConnectivityUnavailable: {
-            offline = true
-            offlineNotification.publish()
-            longBuzz.play()
+        onOnlineStateChanged: {
+            appWindow.offline = !isOnline
+            if (appWindow.offline) {
+                offlineNotification.publish()
+                longBuzz.play()
+            }
         }
-     }
+    }
 
     //start with url only on beginning
     Component.onCompleted: {
