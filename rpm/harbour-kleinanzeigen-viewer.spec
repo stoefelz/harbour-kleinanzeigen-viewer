@@ -10,7 +10,7 @@ Name:       harbour-kleinanzeigen-viewer
 
 Summary:    Kleinanzeigen Viewer
 Version:    26.12
-Release:    2
+Release:    1
 Group:      Qt/Qt
 License:    LICENSE
 URL:        http://example.org/
