@@ -1,7 +1,7 @@
 Name: harbour-kleinanzeigen-viewer
 Summary: Kleinanzeigen Viewer
-Version: 26.6
-Release: 3
+Version: 26.12
+Release: 1
 # The contents of the Group field should be one of the groups listed here:
 # https://github.com/mer-tools/spectacle/blob/master/data/GROUPS
 Group: Qt/Qt
@@ -32,20 +32,14 @@ PkgConfigBR:
 Requires:
   - sailfishsilica-qt5 >= 0.10.9 
   - pyotherside-qml-plugin-python3-qt5 >= 1.5
-  - python3-requests
-  - python3-lxml
-  # in openrepos in my repo available
-  - python3-beautifulsoup4 >= 4.12
-  - python3-soupsieve >= 2.6
-  - python3-typing-extensions >= 4.16
+  - python3dist(lxml)
 
 # All installed files
 Files:
   - '%{_datadir}/%{name}/translations'
   - '%{_bindir}/%{name}'
   - '%{_datadir}/%{name}'
-  - '%{_datadir}/applications/com.stoefelz.kleinanzeigende.desktop'
+  - '%{_datadir}/applications/%{name}.desktop'
   - '%{_datadir}/icons/hicolor/*/apps/%{name}.png'
-  - '%{_datadir}/dbus-1/services/com.stoefelz.kleinanzeigende.service'
 # For more information about yaml and what's supported in Sailfish OS
 # build system, please see https://wiki.merproject.org/wiki/Spectacle

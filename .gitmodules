@@ -1,3 +1,12 @@
-[submodule "qml/kleinanzeigen_parser"]
-	path = qml/kleinanzeigen_parser
+[submodule "python-libs/kleinanzeigen_parser"]
+	path = python-libs/kleinanzeigen_parser
 	url = https://github.com/stoefelz/kleinanzeigen_parser.git
+[submodule "python-libs/soupsieve"]
+	path = python-libs/soupsieve
+	url = https://github.com/facelessuser/soupsieve.git
+[submodule "python-libs/typing_extensions"]
+	path = python-libs/typing_extensions
+	url = https://github.com/python/typing_extensions.git
+[submodule "python-libs/beautifulsoup"]
+	path = python-libs/beautifulsoup
+	url = https://git.launchpad.net/beautifulsoup

@@ -9,8 +9,8 @@ Name:       harbour-kleinanzeigen-viewer
 # << macros
 
 Summary:    Kleinanzeigen Viewer
-Version:    26.6
-Release:    3
+Version:    26.12
+Release:    1
 Group:      Qt/Qt
 License:    LICENSE
 URL:        http://example.org/
@@ -18,11 +18,7 @@ Source0:    %{name}-%{version}.tar.bz2
 Source100:  harbour-kleinanzeigen-viewer.yaml
 Requires:   sailfishsilica-qt5 >= 0.10.9
 Requires:   pyotherside-qml-plugin-python3-qt5 >= 1.5
-Requires:   python3-requests
-Requires:   python3-lxml
-Requires:   python3-beautifulsoup4 >= 4.12
-Requires:   python3-soupsieve >= 2.6
-Requires:   python3-typing-extensions >= 4.16
+Requires:   python3dist(lxml)
 BuildRequires:  pkgconfig(sailfishapp) >= 1.0.2
 BuildRequires:  pkgconfig(Qt5Core)
 BuildRequires:  pkgconfig(Qt5Qml)
@@ -57,9 +53,6 @@ rm -rf %{buildroot}
 # << install pre
 %qmake5_install
 
-# >> install post
-# << install post
-
 desktop-file-install --delete-original       \
   --dir %{buildroot}%{_datadir}/applications             \
    %{buildroot}%{_datadir}/applications/*.desktop
@@ -69,8 +62,7 @@ desktop-file-install --delete-original       \
 %{_datadir}/%{name}/translations
 %{_bindir}/%{name}
 %{_datadir}/%{name}
-%{_datadir}/applications/com.stoefelz.kleinanzeigende.desktop
+%{_datadir}/applications/%{name}.desktop
 %{_datadir}/icons/hicolor/*/apps/%{name}.png
-%{_datadir}/dbus-1/services/com.stoefelz.kleinanzeigende.service
 # >> files
 # << files

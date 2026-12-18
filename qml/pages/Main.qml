@@ -125,7 +125,8 @@ Page {
             id: python
 
             Component.onCompleted: {
-                addImportPath(Qt.resolvedUrl('../kleinanzeigen_parser/'))
+                addImportPath(Qt.resolvedUrl("../../python-libs/"))
+                addImportPath(Qt.resolvedUrl("../../python-libs/kleinanzeigen_parser/"))
 
                 setHandler('msg', function (returnMsg) {
                     console.log('python message ' + returnMsg)
