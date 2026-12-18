@@ -21,8 +21,8 @@ https://github.com/stoefelz/kleinanzeigen_parser
 
 # Installing
 
-You can find my app on <a href="https://openrepos.net/content/stoefelz/kleinanzeigende">Openrepos</a>.  
-Download the rpm and install the app.
+You can find my app on <a href="https://harpoon-store.manisak.com/app/183">Harpoon Store</a>.  
+You can also download the rpm and install the app from the release section.
 
 # Screenshots
 <div style="display:flex;">
