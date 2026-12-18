@@ -22,7 +22,7 @@ https://github.com/stoefelz/kleinanzeigen_parser
 # Installing
 
 You can find my app on <a href="https://openrepos.net/content/stoefelz/kleinanzeigende">Openrepos</a>.  
-Download the rpm and install the app - when you have not enabled my openrepos repository you must install the seperate python packages from <a href="https://github.com/stoefelz/python3-packages-sailfishos">here</a>.
+Download the rpm and install the app.
 
 # Screenshots
 <div style="display:flex;">
